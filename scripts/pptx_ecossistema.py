@@ -330,7 +330,7 @@ def build_eco_slide(slide, sel, slides_by_key, continuar):
               [("Florim", {"size": 64, "font": "Poppins SemiBold", "italic": True, "color": "E2BE60", "line": 0.95})]])
         text(slide, "subtitulo", 70, 470, 330, 30, [[("Um só parceiro, soluções completas.", {"size": 17, "color": WHITE})]])
         text(slide, "texto", 70, 506, 300, 110,
-             [[("Engenharia, representações, cursos e consultoria sob a mesma marca. Mais de ", {"size": 14, "font": "Poppins Light", "color": TXT2, "line": 1.3}),
+             [[("Engenharia, representações, consultoria e capacitação sob a mesma marca. Mais de ", {"size": 14, "font": "Poppins Light", "color": TXT2, "line": 1.3}),
                ("10 anos", {"size": 14, "font": "Poppins SemiBold", "color": WHITE}),
                (" entregando projetos 360°.", {"size": 14, "font": "Poppins Light", "color": TXT2})]])
         ar = slide.shapes.add_shape(MSO_SHAPE.OVAL, E(70), E(640), E(40), E(40)); ar.name = "seta"
@@ -352,9 +352,9 @@ def build_eco_slide(slide, sel, slides_by_key, continuar):
              [[("Quatro ", {"size": 44, "font": "Poppins Light", "color": WHITE}),
                ("frentes", {"size": 44, "font": "Poppins SemiBold", "italic": True, "color": WHITE})]])
         itens = [("servicos", "Serviços de engenharia", "9 disciplinas", "agrimensura"),
-                 ("representacoes", "Representações", "4 soluções", "representacoes"),
-                 ("consultoria", "Consultoria", "Inteligência de mercado", "consultoria"),
-                 ("cursos", "Cursos NR", "Aulas gratuitas", "cursos")]
+                 ("representacoes", "Representações", "5 soluções", "representacoes"),
+                 ("consultoria", "Consultoria", "Técnica e empresarial", "consultoria"),
+                 ("cursos", "Capacitação SST", "Aulas gratuitas", "cursos")]
         for k, (f, nome, sub, first) in enumerate(itens):
             y = 360 + k * 76
             cd = card(slide, f"frente-{f}", x0, y, 320, 66, radius=0.28)
@@ -393,7 +393,7 @@ def build_eco_slide(slide, sel, slides_by_key, continuar):
             return shapes
 
         url = D["config"]["cursosUrl"] if cat["acao"]["tipo"] == "cursos" else D["contato"][cat["id"]][0]
-        panel("resumo-", [(cat["rotulo"], {"size": 40, "font": "Poppins SemiBold", "italic": True, "color": "E2BE60", "line": 1.0})],
+        panel("resumo-", [(cat["nome"], {"size": 40 if len(cat["nome"]) <= 22 else 30 if len(cat["nome"]) <= 44 else 24, "font": "Poppins SemiBold", "italic": True, "color": "E2BE60", "line": 1.0})],
               cat["resumo"] + f"\n\nClique nas {len(cat['subs'])} opções do leque para ver os detalhes.", url, cat["acao"]["texto"])
         for i, sub in enumerate(cat["subs"]):
             u = D["config"]["cursosUrl"] if cat["acao"]["tipo"] == "cursos" else D["contato"][cat["id"]][i + 1]

@@ -42,8 +42,8 @@ export function Panel({ cat, leaf, onLeaf, compact }: Props) {
             </>
           ) : (
             <>
-              <h2 className="display gold-title">
-                <em>{cat.rotulo}</em>
+              <h2 className={cat.nome.length > 26 ? 'display gold-title is-long' : 'display gold-title'}>
+                <em>{cat.nome}</em>
               </h2>
               <p className="panel-text">{cat.resumo}</p>
               {!compact && (

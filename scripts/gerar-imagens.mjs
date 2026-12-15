@@ -20,9 +20,11 @@ for (const [query, nome] of [['poster', 'Escuro'], ['poster&claro', 'Claro']]) {
 const pasta = join(ENTREGAS, 'leques');
 mkdirSync(pasta, { recursive: true });
 const areas = [
-  ['00', 'Roda', null], ['01', 'Agrimensura'], ['02', 'Ambiental'], ['03', 'Licenciamento_ambiental', 'Licenciamento ambiental'],
-  ['04', 'Arquitetura'], ['05', 'Estrutural'], ['06', 'Eletrico', 'Elétrico'], ['07', 'Hidrossanitario', 'Hidrossanitário'],
-  ['08', 'PPCI'], ['09', 'Telecom'], ['10', 'Representacoes', 'Representações'], ['11', 'Consultoria'], ['12', 'Cursos_NR', 'Cursos NR'],
+  ['00', 'Roda', null], ['01', 'Topografia', 'Topografia e Agrimensura'], ['02', 'Ambiental', 'Engenharia Ambiental'],
+  ['03', 'Licenciamento_ambiental', 'Licenciamento Ambiental'], ['04', 'Arquitetura', 'Arquitetura e Urbanismo'],
+  ['05', 'Estrutural', 'Engenharia Estrutural'], ['06', 'Eletrico', 'Instalações Elétricas'], ['07', 'Hidrossanitario', 'Instalações Hidrossanitárias'],
+  ['08', 'PPCI', 'Segurança Contra Incêndio'], ['09', 'Telecom', 'Telecomunicações e Redes'], ['10', 'Representacoes', 'Representações'],
+  ['11', 'Consultoria'], ['12', 'Capacitacao_SST', 'Capacitação SST'],
 ];
 await p.setViewport({ width: 1920, height: 1080, deviceScaleFactor: 2 });
 for (const [n, arquivo, rotulo = arquivo] of areas) {

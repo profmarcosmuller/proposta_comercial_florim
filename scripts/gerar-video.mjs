@@ -13,11 +13,11 @@ const gravacao = await p.screencast({ path: bruto });
 await p.goto(`${url}/`, { waitUntil: 'networkidle0' });
 await espera(3500);
 for (const [area, sub] of [
-  ['Agrimensura', 'Georreferenciamento'],
-  ['Licenciamento ambiental', 'Laudos'],
+  ['Topografia e Agrimensura', 'Georreferenciamento'],
+  ['Licenciamento Ambiental', 'Estudos'],
   ['Representações', 'Sistemas'],
-  ['Consultoria', 'Riscos'],
-  ['Cursos NR', 'Certificado'],
+  ['Consultoria', 'Viabilidade'],
+  ['Capacitação SST', 'Certificado'],
 ]) {
   await clicar(p, area);
   await espera(2600);

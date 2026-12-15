@@ -10,7 +10,10 @@ export interface Sub {
 export interface Categoria {
   id: string;
   frente: FrenteId;
+  /** Nome curto: crumb, faixa interna da roda e identificação nos scripts. */
   rotulo: string;
+  /** Nomenclatura técnica completa: título do cartão e mensagens de contato. */
+  nome: string;
   /** Quebra manual do rótulo na roda. */
   linhas?: string[];
   grupo?: string;
@@ -24,7 +27,7 @@ export interface Categoria {
 export const textos = {
   subtitulo: 'Um só parceiro, soluções completas.',
   // **texto** fica em negrito.
-  apresentacao: 'Engenharia, representações, cursos e consultoria sob a mesma marca. Mais de **10 anos** entregando projetos 360°.',
+  apresentacao: 'Engenharia, representações, consultoria e capacitação sob a mesma marca. Mais de **10 anos** entregando projetos 360°.',
 };
 export const config = {
   // Página pública da Universidade Corporativa Florim (o endereço /AVA/Administrador é o painel interno).
@@ -40,127 +43,155 @@ export const frentes: Record<FrenteId, { nome: string; curto: string }> = {
   servicos: { nome: 'Serviços de engenharia', curto: 'Serviços' },
   representacoes: { nome: 'Representações', curto: 'Representações' },
   consultoria: { nome: 'Consultoria', curto: 'Consultoria' },
-  cursos: { nome: 'Cursos NR', curto: 'Cursos NR' },
+  cursos: { nome: 'Capacitação SST', curto: 'Capacitação' },
 };
 
 const proposta = { tipo: 'contato', texto: 'Solicitar proposta' } as const;
 
 export const categorias: Categoria[] = [
   {
-    id: 'agrimensura', frente: 'servicos', rotulo: 'Agrimensura', acao: proposta,
-    resumo: 'Topografia, georreferenciamento e regularização com precisão de campo e respaldo técnico.',
+    id: 'agrimensura', frente: 'servicos', rotulo: 'Topografia e Agrimensura', linhas: ['Topografia e', 'Agrimensura'],
+    nome: 'Topografia, Agrimensura e Geotecnologias', acao: proposta,
+    resumo: 'Levantamentos, georreferenciamento e geotecnologias com precisão de campo e respaldo técnico.',
     subs: [
-      { titulo: 'Topografia e levantamentos', texto: 'Levantamentos, medições e demarcações em campo, a base segura de qualquer projeto ou regularização.' },
-      { titulo: 'Georreferenciamento', texto: 'Georreferenciamento de imóveis e análise territorial para registro, planejamento e decisão.' },
-      { titulo: 'Regularização e REURB', texto: 'Diagnóstico territorial e documental, peças técnicas, memoriais e acompanhamento do processo.' },
-      { titulo: 'Infraestrutura urbana e rural', texto: 'Drenagem, pavimentação, sistema viário, saneamento e implantação de empreendimentos.' },
+      { titulo: 'Levantamentos topográficos', texto: 'Levantamentos planialtimétricos e cadastrais, a base segura de qualquer projeto ou regularização.' },
+      { titulo: 'Georreferenciamento', texto: 'Georreferenciamento de imóveis rurais e urbanos para registro, planejamento e decisão.' },
+      { titulo: 'Aerofotogrametria', texto: 'Levantamentos aéreos que geram ortofotos, modelos do terreno e mapas de grandes áreas.' },
+      { titulo: 'Retificação de áreas', texto: 'Medição, peças técnicas e memoriais para corrigir a área e os limites do imóvel na matrícula.' },
+      { titulo: 'Locação de obras', texto: 'Marcação em campo de eixos, cotas e elementos do projeto para a obra começar no lugar certo.' },
     ],
   },
   {
-    id: 'ambiental', frente: 'servicos', rotulo: 'Ambiental', acao: proposta,
-    resumo: 'Estudos e gestão ambiental para o empreendimento avançar com segurança técnica e legal.',
+    id: 'ambiental', frente: 'servicos', rotulo: 'Engenharia Ambiental', linhas: ['Engenharia', 'Ambiental'],
+    nome: 'Engenharia Ambiental e Sanitária', acao: proposta,
+    resumo: 'Gestão ambiental e saneamento para o empreendimento operar com segurança técnica e legal.',
     subs: [
-      { titulo: 'Diagnósticos e estudos', texto: 'Diagnósticos, estudos e relatórios que mostram o impacto real do empreendimento.' },
-      { titulo: 'Planos e acompanhamento', texto: 'Planos ambientais e acompanhamento técnico em todas as fases da obra.' },
-      { titulo: 'EIA/RIMA', texto: 'Estudo e Relatório de Impacto Ambiental para empreendimentos que exigem esse nível de análise.' },
-      { titulo: 'Regularização e REURB', texto: 'Peças técnicas, memoriais e acompanhamento ambiental em processos de regularização.' },
+      { titulo: 'Gestão ambiental', texto: 'Planos, programas e acompanhamento técnico para o empreendimento cumprir as exigências ambientais.' },
+      { titulo: 'Saneamento', texto: 'Soluções de abastecimento de água e esgotamento sanitário para empreendimentos e loteamentos.' },
+      { titulo: 'Tratamento de efluentes', texto: 'Projeto de sistemas de tratamento de efluentes sanitários e industriais.' },
+      { titulo: 'Gerenciamento de resíduos', texto: 'Planos de gerenciamento de resíduos sólidos e da construção civil.' },
+      { titulo: 'Recuperação de áreas degradadas', texto: 'Diagnóstico, plano e acompanhamento da recuperação de áreas degradadas.' },
     ],
   },
   {
-    id: 'licenciamento', frente: 'servicos', rotulo: 'Licenciamento ambiental', linhas: ['Licenciamento', 'ambiental'], acao: proposta,
-    resumo: 'Licenças, renovações e condicionantes conduzidas do enquadramento à emissão.',
+    id: 'licenciamento', frente: 'servicos', rotulo: 'Licenciamento Ambiental', linhas: ['Licenciamento', 'Ambiental'],
+    nome: 'Licenciamento e Regularização Ambiental', acao: proposta,
+    resumo: 'Licenças, autorizações e condicionantes conduzidas do enquadramento à emissão.',
     subs: [
-      { titulo: 'Enquadramento', texto: 'Definição do tipo de licença e do órgão competente para o seu empreendimento.' },
-      { titulo: 'Licenças e renovações', texto: 'Preparação, protocolo e acompanhamento de licenças e renovações.' },
-      { titulo: 'Condicionantes', texto: 'Gestão das condicionantes para manter a licença válida durante toda a operação.' },
-      { titulo: 'Laudos ambientais', texto: 'Laudos técnicos e estudos ambientais específicos exigidos no processo.' },
-      { titulo: 'EIA/RIMA', texto: 'Estudo e relatório para empreendimentos de significativo impacto ambiental.' },
+      { titulo: 'LAP, LAI e LAO', texto: 'Licenças prévia, de instalação e de operação: preparação, protocolo e acompanhamento até a emissão.' },
+      { titulo: 'LAC e AuA', texto: 'Licença por adesão e compromisso e autorização ambiental para atividades que se enquadram nesses ritos.' },
+      { titulo: 'DANC', texto: 'Declaração para atividades que não constam na lista de licenciamento ambiental.' },
+      { titulo: 'Estudos ambientais', texto: 'Estudos e laudos exigidos no processo, do estudo simplificado ao EIA/RIMA.' },
+      { titulo: 'Condicionantes', texto: 'Acompanhamento das condicionantes para manter a licença válida durante toda a operação.' },
     ],
   },
   {
-    id: 'arquitetura', frente: 'servicos', rotulo: 'Arquitetura', acao: proposta,
+    id: 'arquitetura', frente: 'servicos', rotulo: 'Arquitetura e Urbanismo', linhas: ['Arquitetura', 'e Urbanismo'],
+    nome: 'Arquitetura e Urbanismo', acao: proposta,
     resumo: 'Projetos que unem função, estética e viabilidade, integrados às demais disciplinas desde o início.',
     subs: [
-      { titulo: 'Concepção de espaços', texto: 'Programa de necessidades, implantação e organização dos espaços.' },
-      { titulo: 'Projeto arquitetônico', texto: 'Projeto completo, pensado para a necessidade real do empreendimento.' },
-      { titulo: 'Compatibilização', texto: 'Arquitetura alinhada com estrutura e instalações: menos retrabalho na obra.' },
-      { titulo: 'Regularização e REURB', texto: 'Levantamento, peças técnicas e memoriais para regularizar edificações.' },
+      { titulo: 'Projeto arquitetônico', texto: 'Concepção e projeto completo, pensado para a necessidade real do empreendimento.' },
+      { titulo: 'Projeto executivo', texto: 'Detalhamento pronto para orçar e construir, compatibilizado com estrutura e instalações.' },
+      { titulo: 'Acessibilidade', texto: 'Projetos e adequações conforme as normas de acessibilidade.' },
+      { titulo: 'Estudos de viabilidade', texto: 'O que a legislação permite construir no terreno e o melhor aproveitamento da área.' },
+      { titulo: 'Regularização de edificações', texto: 'Levantamento, peças técnicas e memoriais para regularizar edificações, inclusive em REURB.' },
     ],
   },
   {
-    id: 'estrutural', frente: 'servicos', rotulo: 'Estrutural', acao: proposta,
+    id: 'estrutural', frente: 'servicos', rotulo: 'Engenharia Estrutural', linhas: ['Engenharia', 'Estrutural'],
+    nome: 'Engenharia Estrutural', acao: proposta,
     resumo: 'Estruturas seguras e econômicas, dimensionadas e detalhadas em sintonia com a arquitetura.',
     subs: [
-      { titulo: 'Concepção e dimensionamento', texto: 'Escolha do sistema estrutural e dimensionamento de cada elemento.' },
-      { titulo: 'Detalhamento', texto: 'Pranchas detalhadas, prontas para orçar e executar.' },
-      { titulo: 'Integração de projetos', texto: 'Estrutura compatibilizada com arquitetura e instalações.' },
+      { titulo: 'Concreto armado', texto: 'Projeto de estruturas em concreto armado, da concepção ao detalhamento.' },
+      { titulo: 'Estruturas metálicas', texto: 'Estruturas em aço para galpões, coberturas, mezaninos e ampliações.' },
+      { titulo: 'Pré-moldados', texto: 'Projeto e verificação de estruturas com elementos pré-moldados de concreto.' },
+      { titulo: 'Fundações', texto: 'Escolha e dimensionamento da fundação adequada ao solo e às cargas da obra.' },
+      { titulo: 'Dimensionamento estrutural', texto: 'Cálculo e detalhamento de cada elemento, com pranchas prontas para orçar e executar.' },
     ],
   },
   {
-    id: 'eletrico', frente: 'servicos', grupo: 'Complementares', rotulo: 'Elétrico', acao: proposta,
-    resumo: 'Instalações elétricas seguras e eficientes, com SPDA quando o projeto exige.',
+    id: 'eletrico', frente: 'servicos', grupo: 'Complementares', rotulo: 'Instalações Elétricas', linhas: ['Instalações', 'Elétricas'],
+    nome: 'Instalações Elétricas e Sistemas de Energia', acao: proposta,
+    resumo: 'Instalações elétricas seguras e eficientes, da entrada de energia à proteção contra descargas.',
     subs: [
-      { titulo: 'Instalações elétricas', texto: 'Projeto elétrico da edificação e dos sistemas associados.' },
-      { titulo: 'SPDA', texto: 'Sistema de proteção contra descargas atmosféricas.' },
+      { titulo: 'Projeto elétrico', texto: 'Projeto das instalações elétricas da edificação e dos sistemas associados.' },
+      { titulo: 'SPDA e aterramento', texto: 'Proteção contra descargas atmosféricas e sistema de aterramento.' },
+      { titulo: 'Iluminação', texto: 'Projeto de iluminação interna e externa, dimensionado para cada ambiente.' },
+      { titulo: 'Entrada de energia', texto: 'Padrão de entrada e aprovação junto à concessionária.' },
+      { titulo: 'Eficiência energética', texto: 'Soluções para reduzir o consumo e o custo de energia da edificação.' },
     ],
   },
   {
-    id: 'hidrossanitario', frente: 'servicos', grupo: 'Complementares', rotulo: 'Hidrossanitário', acao: proposta,
+    id: 'hidrossanitario', frente: 'servicos', grupo: 'Complementares', rotulo: 'Instalações Hidrossanitárias', linhas: ['Instalações', 'Hidrossanitárias'],
+    nome: 'Instalações Hidrossanitárias', acao: proposta,
     resumo: 'Água, esgoto e águas pluviais projetados para funcionar bem e durar.',
     subs: [
-      { titulo: 'Água', texto: 'Abastecimento e distribuição dimensionados para o uso real da edificação.' },
-      { titulo: 'Esgoto', texto: 'Coleta e destinação de esgoto conforme as normas e exigências locais.' },
-      { titulo: 'Águas pluviais', texto: 'Captação e drenagem das águas de chuva da edificação e do terreno.' },
+      { titulo: 'Água fria e quente', texto: 'Abastecimento e distribuição dimensionados para o uso real da edificação.' },
+      { titulo: 'Esgotamento sanitário', texto: 'Coleta e destinação do esgoto conforme as normas e exigências locais.' },
+      { titulo: 'Reservação', texto: 'Reservatórios dimensionados para o consumo e a reserva de incêndio.' },
+      { titulo: 'Águas pluviais', texto: 'Captação, drenagem e aproveitamento da água da chuva da edificação e do terreno.' },
     ],
   },
   {
-    id: 'ppci', frente: 'servicos', grupo: 'Complementares', rotulo: 'PPCI', acao: proposta,
-    resumo: 'Prevenção e proteção contra incêndio, de acordo com as exigências do Corpo de Bombeiros.',
+    id: 'ppci', frente: 'servicos', grupo: 'Complementares', rotulo: 'Segurança Contra Incêndio', linhas: ['Segurança', 'Contra Incêndio'],
+    nome: 'Segurança Contra Incêndio e Pânico (PPCI)', acao: proposta,
+    resumo: 'Projeto preventivo e regularização junto ao Corpo de Bombeiros Militar de Santa Catarina (CBMSC).',
     subs: [
-      { titulo: 'Prevenção e proteção', texto: 'Sistemas de prevenção, rotas de fuga, sinalização e combate a incêndio.' },
-      { titulo: 'Enquadramento local', texto: 'Classificação da edificação e atendimento às normas aplicáveis.' },
+      { titulo: 'Projeto preventivo', texto: 'Classificação da edificação, rotas de fuga, sinalização e sistemas exigidos pelas normas.' },
+      { titulo: 'Hidrantes e sprinklers', texto: 'Sistemas de combate a incêndio por hidrantes e chuveiros automáticos.' },
+      { titulo: 'Iluminação de emergência e alarmes', texto: 'Iluminação de emergência, detecção e alarme de incêndio.' },
+      { titulo: 'Redes de GLP', texto: 'Projeto da central e da rede de distribuição de gás.' },
+      { titulo: 'Regularização no CBMSC', texto: 'Protocolo, aprovação e acompanhamento até a vistoria e o atestado do Corpo de Bombeiros.' },
     ],
   },
   {
-    id: 'telecom', frente: 'servicos', grupo: 'Complementares', rotulo: 'Telecom', acao: proposta,
+    id: 'telecom', frente: 'servicos', grupo: 'Complementares', rotulo: 'Telecomunicações e Redes', linhas: ['Telecomunicações', 'e Redes'],
+    nome: 'Telecomunicações e Infraestrutura de Redes', acao: proposta,
     resumo: 'Infraestrutura de telecomunicações e redes pronta para a demanda de hoje e de amanhã.',
     subs: [
-      { titulo: 'Infraestrutura de telecom', texto: 'Entrada, prumadas e encaminhamentos de telecomunicações.' },
-      { titulo: 'Redes e cabeamento', texto: 'Projeto de redes e cabeamento estruturado.' },
+      { titulo: 'Cabeamento estruturado', texto: 'Projeto de cabeamento estruturado para dados, voz e imagem.' },
+      { titulo: 'Redes de comunicação', texto: 'Entrada, prumadas e encaminhamentos de telecomunicações da edificação.' },
+      { titulo: 'Infraestrutura lógica', texto: 'Salas técnicas, racks e pontos de rede planejados para o uso da edificação.' },
+      { titulo: 'Segurança eletrônica', texto: 'Infraestrutura para CFTV, controle de acesso e alarmes.' },
     ],
   },
   {
-    id: 'representacoes', frente: 'representacoes', rotulo: 'Representações', chamada: 'Para empresas e obras',
+    id: 'representacoes', frente: 'representacoes', rotulo: 'Representações', chamada: 'Técnicas e comerciais',
+    nome: 'Representações Técnicas e Comerciais',
     acao: { tipo: 'contato', texto: 'Solicitar cotação' },
     resumo: 'Parceiros selecionados e um único ponto de contato: a Florim cuida do atendimento e da proposta.',
     subs: [
-      { titulo: 'Endereço fiscal', texto: 'Endereço fiscal e soluções empresariais para sua empresa operar com estrutura e credibilidade.' },
       { titulo: 'Sistemas construtivos', texto: 'Blocos e painéis pré-moldados de concreto: obra mais rápida, padronizada e com menos etapas.' },
-      { titulo: 'Agregados e materiais', texto: 'Agregados minerais e materiais de construção, cotados por especificação, volume e frete.' },
-      { titulo: 'Infraestrutura', texto: 'Terraplanagem, pavimentação e transporte de materiais para obras e empreendimentos.' },
+      { titulo: 'Tecnologias', texto: 'Tecnologias para construção e indústria, apresentadas com o suporte técnico da Florim.' },
+      { titulo: 'Equipamentos', texto: 'Equipamentos para obras e indústrias, cotados conforme a aplicação.' },
+      { titulo: 'Materiais', texto: 'Agregados minerais e materiais de construção, cotados por especificação, volume e frete.' },
+      { titulo: 'Soluções industriais', texto: 'Soluções para a operação industrial, indicadas a partir da necessidade da empresa.' },
     ],
   },
   {
-    id: 'consultoria', frente: 'consultoria', rotulo: 'Consultoria', chamada: 'Inteligência de mercado',
+    id: 'consultoria', frente: 'consultoria', rotulo: 'Consultoria', chamada: 'Técnica e empresarial',
+    nome: 'Consultoria Técnica e Gestão Empresarial',
     acao: { tipo: 'contato', texto: 'Solicitar análise' },
-    resumo: 'Antes de comprar uma empresa, um imóvel ou um negócio, saiba exatamente onde está entrando.',
+    resumo: 'Planejamento, gestão e viabilidade para a empresa decidir com base em números e processos claros.',
     subs: [
-      { titulo: 'Mercado e concorrência', texto: 'Demanda, posicionamento, concorrentes, clientes e fornecedores: o retrato real do negócio.' },
-      { titulo: 'Due diligence estratégica', texto: 'Análise comercial e estratégica da oportunidade antes da aquisição ou do investimento.' },
-      { titulo: 'Riscos e oportunidades', texto: 'Matriz de riscos com impacto, probabilidade e o que fazer com cada um.' },
-      { titulo: 'Cenários de viabilidade', texto: 'Premissas, custos, capital necessário, prazos e receitas em cenários comparáveis.' },
-      { titulo: 'Recomendação', texto: 'Uma posição clara: avançar, negociar, aprofundar a análise ou não seguir.' },
+      { titulo: 'Planejamento estratégico', texto: 'Diagnóstico do negócio, objetivos e plano de ação para chegar lá.' },
+      { titulo: 'Gestão financeira', texto: 'Organização de custos, fluxo de caixa e indicadores para decidir com segurança.' },
+      { titulo: 'Gestão de processos', texto: 'Mapeamento e melhoria dos processos para a empresa produzir mais com menos retrabalho.' },
+      { titulo: 'Recursos humanos', texto: 'Estrutura de cargos, rotinas e desenvolvimento das equipes.' },
+      { titulo: 'Viabilidade econômica', texto: 'Premissas, custos, capital, prazos e receitas em cenários comparáveis, antes de investir ou adquirir.' },
     ],
   },
   {
-    id: 'cursos', frente: 'cursos', rotulo: 'Cursos NR', chamada: 'Aulas gratuitas',
+    id: 'cursos', frente: 'cursos', rotulo: 'Capacitação SST', chamada: 'Aulas gratuitas',
+    nome: 'Capacitação e Treinamentos em Segurança e Saúde no Trabalho (SST)',
     acao: { tipo: 'cursos', texto: 'Acessar a plataforma' },
-    resumo: `Capacitação em Normas Regulamentadoras na plataforma EAD da Florim. Aulas gratuitas, certificado por ${config.certificado}.`,
+    resumo: `Treinamentos em segurança e saúde no trabalho na plataforma EAD da Florim. Aulas gratuitas, certificado por ${config.certificado}.`,
     subs: [
-      { titulo: 'Aulas gratuitas', texto: 'Assista às aulas e aos módulos sem custo, no seu ritmo.' },
+      { titulo: 'Treinamentos normativos', texto: 'Cursos das Normas Regulamentadoras (NRs) exigidas para cada função e atividade.' },
+      { titulo: 'Educação corporativa', texto: 'Trilhas de treinamento para as equipes da sua empresa.' },
+      { titulo: 'Capacitação profissional', texto: 'Cursos para quem quer se qualificar e crescer na carreira.' },
+      { titulo: 'Plataforma EAD', texto: 'Aulas e módulos gratuitos, no seu ritmo, pelo computador ou pelo celular.' },
       { titulo: `Certificado ${config.certificado}`, texto: `Concluiu o curso? Emita seu certificado por ${config.certificado}.` },
-      { titulo: 'Catálogo de cursos', texto: 'Todos os cursos de segurança do trabalho disponíveis na plataforma.' },
-      { titulo: 'Segurança do trabalho', texto: 'Para empresas: laudos, programas e soluções técnicas sob demanda.' },
     ],
   },
 ];
@@ -171,13 +202,13 @@ export function negrito(t: string) {
 }
 
 export function linkEmail(cat: Categoria, sub?: Sub): string {
-  const assunto = `Interesse: ${cat.rotulo}${sub ? ` · ${sub.titulo}` : ''}`;
+  const assunto = `Interesse: ${cat.nome}${sub ? ` · ${sub.titulo}` : ''}`;
   return `mailto:${config.email}?subject=${encodeURIComponent(assunto)}`;
 }
 
 export function linkContato(cat: Categoria, sub?: Sub): string | null {
   const tel = config.whatsapp.trim();
   if (!/^[1-9]\d{9,14}$/.test(tel)) return null;
-  const interesse = cat.rotulo + (sub ? ` · ${sub.titulo}` : '');
+  const interesse = cat.nome + (sub ? ` · ${sub.titulo}` : '');
   return `https://wa.me/${tel}?text=${encodeURIComponent(`Olá! Tenho interesse em ${interesse} com a Florim Engenharia.`)}`;
 }

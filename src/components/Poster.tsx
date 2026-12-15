@@ -104,7 +104,7 @@ export function Poster() {
                 <h1 className="display gold-title">
           Ecossistema <em>Florim</em>
         </h1>
-        <p className="intro-sub">Engenharia · Representações · Consultoria · Cursos NR</p>
+        <p className="intro-sub">Engenharia · Representações · Consultoria · Capacitação SST</p>
       </header>
 
       <svg className="poster-wheel" viewBox={`${-size} ${-size} ${size * 2} ${size * 2}`} role="img" aria-label="Ecossistema Florim completo">

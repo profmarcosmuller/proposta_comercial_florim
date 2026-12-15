@@ -39,7 +39,7 @@ export function Mobile({ selected, leaf, onSelect, onLeaf }: Props) {
                     <button className="m-cat" aria-expanded={open} onClick={() => onSelect(cat.id)}>
                       <IconSvg id={cat.id} />
                       <span>
-                        {cat.rotulo}
+                        {cat.nome}
                         {cat.chamada && <small>{cat.chamada}</small>}
                       </span>
                       <motion.span className="m-plus" aria-hidden="true" animate={{ rotate: open ? 45 : 0 }}>
