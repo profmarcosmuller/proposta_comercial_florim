@@ -17,7 +17,7 @@ for (const [area, sub] of [
   ['Licenciamento Ambiental', 'Estudos'],
   ['Representações', 'Sistemas'],
   ['Consultoria', 'Viabilidade'],
-  ['Capacitação SST', 'Certificado'],
+  ['Capacitação SST', 'Plataforma'],
 ]) {
   await clicar(p, area);
   await espera(2600);

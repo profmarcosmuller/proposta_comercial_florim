@@ -32,7 +32,6 @@ export const textos = {
 export const config = {
   // Página pública da Universidade Corporativa Florim (o endereço /AVA/Administrador é o painel interno).
   cursosUrl: 'https://florimengenharia.plataformaead.br.com/',
-  certificado: 'R$ 59,90',
   // Somente dígitos, com país e DDD (ex.: 5547999999999). Vazio esconde o botão de contato.
   // Comercial: +55 47 9133-2477.
   whatsapp: '554791332477',
@@ -182,16 +181,15 @@ export const categorias: Categoria[] = [
     ],
   },
   {
-    id: 'cursos', frente: 'cursos', rotulo: 'Capacitação SST', chamada: 'Aulas gratuitas',
+    id: 'cursos', frente: 'cursos', rotulo: 'Capacitação SST', chamada: 'Plataforma EAD',
     nome: 'Capacitação e Treinamentos em Segurança e Saúde no Trabalho (SST)',
     acao: { tipo: 'cursos', texto: 'Acessar a plataforma' },
-    resumo: `Treinamentos em segurança e saúde no trabalho na plataforma EAD da Florim. Aulas gratuitas, certificado por ${config.certificado}.`,
+    resumo: 'Treinamentos em segurança e saúde no trabalho na plataforma EAD da Florim, para profissionais e empresas.',
     subs: [
       { titulo: 'Treinamentos normativos', texto: 'Cursos das Normas Regulamentadoras (NRs) exigidas para cada função e atividade.' },
       { titulo: 'Educação corporativa', texto: 'Trilhas de treinamento para as equipes da sua empresa.' },
       { titulo: 'Capacitação profissional', texto: 'Cursos para quem quer se qualificar e crescer na carreira.' },
-      { titulo: 'Plataforma EAD', texto: 'Aulas e módulos gratuitos, no seu ritmo, pelo computador ou pelo celular.' },
-      { titulo: `Certificado ${config.certificado}`, texto: `Concluiu o curso? Emita seu certificado por ${config.certificado}.` },
+      { titulo: 'Plataforma EAD', texto: 'Cursos online no seu ritmo, pelo computador ou pelo celular. Consulte o valor de cada curso na plataforma.' },
     ],
   },
 ];

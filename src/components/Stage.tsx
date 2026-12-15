@@ -528,7 +528,7 @@ function Legend({ onSelect }: { onSelect: (id: string) => void }) {
     { f: 'servicos' as const, n: `${count('servicos').length} disciplinas`, first: 'agrimensura' },
     { f: 'representacoes' as const, n: `${count('representacoes')[0]?.subs.length ?? 0} soluções`, first: 'representacoes' },
     { f: 'consultoria' as const, n: 'Técnica e empresarial', first: 'consultoria' },
-    { f: 'cursos' as const, n: 'Aulas gratuitas', first: 'cursos' },
+    { f: 'cursos' as const, n: 'Plataforma EAD', first: 'cursos' },
   ];
   return (
     <motion.div className="legend" {...fade}>

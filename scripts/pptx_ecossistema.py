@@ -354,7 +354,7 @@ def build_eco_slide(slide, sel, slides_by_key, continuar):
         itens = [("servicos", "Serviços de engenharia", "9 disciplinas", "agrimensura"),
                  ("representacoes", "Representações", "5 soluções", "representacoes"),
                  ("consultoria", "Consultoria", "Técnica e empresarial", "consultoria"),
-                 ("cursos", "Capacitação SST", "Aulas gratuitas", "cursos")]
+                 ("cursos", "Capacitação SST", "Plataforma EAD", "cursos")]
         for k, (f, nome, sub, first) in enumerate(itens):
             y = 360 + k * 76
             cd = card(slide, f"frente-{f}", x0, y, 320, 66, radius=0.28)
